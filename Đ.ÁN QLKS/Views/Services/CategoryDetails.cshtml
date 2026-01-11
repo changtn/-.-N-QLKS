@@ -1,0 +1,97 @@
+﻿@model Đ.ÁN_QLKS.Models.Service
+
+@{
+    ViewData["Title"] = Model.ServiceName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Chuyển đổi đường dẫn ảnh từ DB
+    var imgPath = Model.ImageUrl?.Replace("\\", "/") ?? "/assets/img/hotel/event-default.webp";
+}
+
+<main class="main">
+    <div class="page-title dark-background" style="background-image: url('@imgPath'); background-size: cover; background-position: center; padding: 120px 0; position: relative;">
+        <div class="container position-relative">
+            <h1 style="font-size: 3rem; font-weight: 700;">@Model.ServiceName</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="/">Trang chủ</a></li>
+                    <li><a href="/Event">Sự kiện</a></li>
+                    <li class="current">Chi tiết</li>
+                </ol>
+            </nav>
+        </div>
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index: 0;"></div>
+    </div>
+
+    <section class="service-details section mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-8">
+                    <div class="content-wrapper p-4 border rounded shadow-sm bg-white">
+                        <h2 class="mb-4">Thông tin chi tiết</h2>
+                        <p class="lead" style="line-height: 1.8;">@Model.Description</p>
+
+                        <div class="row mt-5">
+                            <div class="col-md-6">
+                                <div class="info-item d-flex mb-3">
+                                    <i class="bi bi-geo-alt text-primary fs-3 me-3"></i>
+                                    <div>
+                                        <h5>Địa điểm</h5>
+                                        <p>Tầng 2, Grandoria Hotel</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item d-flex mb-3">
+                                    <i class="bi bi-people text-primary fs-3 me-3"></i>
+                                    <div>
+                                        <h5>Sức chứa</h5>
+                                        <p>Lên đến 500 khách</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        <h4>Dịch vụ đi kèm</h4>
+                        <div class="row">
+                            <div class="col-6"><i class="bi bi-check2-circle text-success"></i> Hệ thống âm thanh</div>
+                            <div class="col-6"><i class="bi bi-check2-circle text-success"></i> Màn hình LED P3</div>
+                            <div class="col-6"><i class="bi bi-check2-circle text-success"></i> Teabreak tiêu chuẩn</div>
+                            <div class="col-6"><i class="bi bi-check2-circle text-success"></i> Nhân viên kỹ thuật trực</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="booking-sidebar p-4 border rounded shadow-sm bg-light sticky-top" style="top: 100px;">
+                        <h3 class="text-center mb-4">Đặt Sự Kiện</h3>
+                        <div class="price-box text-center p-3 mb-4 bg-primary text-white rounded">
+                            <small>Giá chỉ từ</small>
+                            <h2 class="mb-0">@Model.Price?.ToString("N0") VNĐ</h2>
+                        </div>
+
+                        <form asp-controller="Services" asp-action="Payment" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="serviceId" value="@Model.ServiceId" />
+
+                            <div class="mb-3">
+                                <label class="form-label">Ngày tổ chức</label>
+                                <input type="date" name="arrivalDate" class="form-control" required value="@DateTime.Now.ToString("yyyy-MM-dd")">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Số lượng khách</label>
+                                <input type="number" name="guestCount" class="form-control" placeholder="Ví dụ: 100" min="1" value="1">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Họ tên người đặt</label>
+                                <input type="text" name="guestName" class="form-control" placeholder="Nhập tên của bạn" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold">GỬI YÊU CẦU TƯ VẤN</button>
+                        </form>                        <p class="text-center mt-3 small text-muted">Cam kết phản hồi trong vòng 24h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

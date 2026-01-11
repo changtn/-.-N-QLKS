@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Đ.ÁN_QLKS.Models.Service>
+
+@{
+    ViewData["Title"] = "Dịch vụ & Tiện nghi";
+}
+
+<main class="main">
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Dịch Vụ Khách Sạn</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="current">Services</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="amenities" class="amenities section">
+        <div class="container">
+            <div class="row gy-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-6" data-aos="fade-up">
+                        @* Thêm thẻ <a> bao ngoài cùng, bỏ href và dùng asp-action *@
+                        <a asp-controller="Services" asp-action="Details" asp-route-id="@item.ServiceId" class="text-decoration-none text-dark">
+                            <div class="amenity-card shadow-sm border rounded overflow-hidden h-100 facility-card-hover">
+                                <div class="amenity-image">
+                                    @* Xử lý đường dẫn ảnh chuẩn *@
+                                    @{
+                                        var imgUrl = item.ImageUrl?.Replace("\\", "/") ?? "/assets/img/hotel/default-service.jpg";
+                                    }
+                                    <img src="@imgUrl" class="img-fluid w-100" alt="@item.ServiceName" style="height: 300px; object-fit: cover;">
+                                </div>
+
+                                <div class="amenity-content p-4">
+                                    <h3 class="fw-bold">@item.ServiceName</h3>
+                                    <p class="text-muted">
+                                        @(item.Description?.Length > 150 ? item.Description.Substring(0, 150) + "..." : item.Description)
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-primary fw-bold">@item.Price?.ToString("N0") VNĐ</span>
+                                        @* Nút này vẫn giữ để người dùng biết là click được, nhưng giờ cả thẻ đã là link *@
+                                        <span class="btn btn-outline-primary">Xem chi tiết</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</main>

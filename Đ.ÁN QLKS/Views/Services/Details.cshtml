@@ -1,0 +1,97 @@
+﻿@model Đ.ÁN_QLKS.Models.Service
+
+@{
+    ViewData["Title"] = "Chi tiết tiện nghi";
+}
+
+<main class="main">
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">@Model.ServiceName</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Services</a></li>
+                    <li class="current">Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="service-details section">
+        <div class="container" data-aos="fade-up">
+            <div class="row gy-4">
+                <div class="col-lg-8">
+                    <div class="details-img-wrapper shadow rounded overflow-hidden">
+                        <img src="@Model.ImageUrl" class="img-fluid w-100" alt="@Model.ServiceName">
+                     
+
+                    </div>
+                    <div class="content mt-4">
+                        <h2>Về dịch vụ @Model.ServiceName</h2>
+                        <p style="font-size: 1.1rem; line-height: 1.8;">@Model.Description</p>
+
+                        <div class="amenity-highlights mt-4 row">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span>Chất lượng đạt chuẩn 5 sao</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span>Phục vụ tận tình 24/7</span>
+                                </div>
+                            </div>
+                        </div>
+
+                       <!-- Thêm phản hồi từ khách hàng -->
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+              
+                    <div class="service-sidebar p-4 border rounded shadow-sm bg-white sticky-top" style="top: 100px;">
+                        <h4 class="mb-3">Thông tin đặt chỗ</h4>
+                        <div class="price-tag mb-4">
+                            <span class="text-muted">Giá chỉ từ:</span>
+                            <h2 class="text-primary fw-bold">@Model.Price?.ToString("N0") VNĐ</h2> 
+                        </div>
+
+                        <form asp-controller="Services" asp-action="Payment" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="serviceId" value="@Model.ServiceId" />
+                            <input type="hidden" name="arrivalDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                            <input type="hidden" name="guestCount" value="1" />
+
+                            <div class="mb-3">
+                                <input type="text" name="guestName" class="form-control" placeholder="Nhập họ tên của bạn" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3 mb-3 fw-bold">
+                                ĐẶT DỊCH VỤ NGAY
+                            </button>
+                        </form>
+                        <a asp-action="Index" class="btn btn-link w-100">Quay lại danh sách</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- CSS cho hiệu ứng hình ảnh -->
+<style>
+    .details-img-wrapper img {
+        transition: transform 0.5s ease;
+    }
+
+    .details-img-wrapper:hover img {
+        transform: scale(1.05);
+    }
+
+    .service-details .content h2 {
+        color: #1a1a1a;
+        font-weight: 400;
+    }
+</style>

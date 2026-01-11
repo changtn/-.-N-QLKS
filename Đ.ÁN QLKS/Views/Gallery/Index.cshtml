@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Thư viện hình ảnh - Grandoria Resort";
+}
+
+<main class="main">
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Thư viện hình ảnh</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                    <li class="current">Thư viện</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="gallery" class="gallery section">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-title text-center mb-5">
+                <h2>Không Gian Grandoria</h2>
+                <p>Khám phá vẻ đẹp sang trọng và đẳng cấp qua từng khung hình</p>
+            </div>
+
+            <div class="row gy-4">
+                @{
+                    // Giả sử bạn có danh sách ảnh, hoặc render tĩnh như dưới đây
+                    var galleryImages = new List<string> {
+                                "gallery-1.webp", "gallery-15.webp",
+                                "gallery-18.webp", "gallery-7.webp", "gallery-8.webp",
+                                "gallery-12.webp", "gallery-5.webp", "gallery-3.webp"
+                                };
+                }
+
+                @foreach (var img in galleryImages)
+                {
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="gallery-item h-100">
+                            <img src="/assets/img/hotel/GALLERY_IMAGE/@img" class="img-fluid" alt="Resort Image" style="object-fit: cover; height: 250px; width: 100%;">
+                            <div class="gallery-links d-flex align-items-center justify-content-center">
+                                <a href="~/assets/img/hotel/GALLERY_IMAGE/@img" title="Phòng Suite" class="glightbox preview-link">
+                                    <i class="bi bi-arrows-angle-expand"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        /**
+         * Khởi tạo GLightbox (để khi nhấn vào ảnh nó phóng to lên)
+         */
+        const glightbox = GLightbox({
+            selector: '.glightbox'
+        });
+    </script>
+}
+
+<style>
+    /* CSS bổ sung để trang Gallery đẹp hơn */
+    .gallery-item {
+        overflow: hidden;
+        position: relative;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+        .gallery-item img {
+            transition: 0.3s;
+        }
+
+    .gallery-links {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: all 0.3s;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 3;
+    }
+
+    .gallery-item:hover .gallery-links {
+        opacity: 1;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+
+    .preview-link {
+        color: #fff;
+        font-size: 24px;
+        transition: 0.3s;
+    }
+
+        .preview-link:hover {
+            color: #cda45e; /* Màu vàng thương hiệu của bạn */
+        }
+</style>

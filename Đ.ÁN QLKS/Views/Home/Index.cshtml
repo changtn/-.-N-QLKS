@@ -1,0 +1,812 @@
+﻿@model Đ.ÁN_QLKS.Models.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ - Grandoria Resort";
+}
+
+<main class="main">
+    <section id="hotel-hero" class="hotel-hero section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                    <div class="hero-content">
+                        <h1>Luxury Redefined in Every Stay</h1>
+                        <p class="lead">Trải nghiệm sự thoải mái và tinh tế chưa từng có tại khách sạn cao cấp của chúng tôi. Từ những căn phòng sang trọng đến tiện nghi đẳng cấp thế giới.</p>
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <i class="bi bi-wifi"></i>
+                                <span>WiFi miễn phí</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-car-front"></i>
+                                <span>Bãi đậu xe</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="bi bi-cup-hot"></i>
+                                <span>Phục vụ 24/7</span>
+                            </div>
+                        </div>
+                        <div class="hero-buttons">
+                            <a asp-controller="Booking" asp-action="Create" class="btn btn-primary">Đặt ngay</a>
+                            <a asp-controller="Room" asp-action="Index" class="btn btn-outline">Danh sách phòng</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="hero-images">
+                        <div class="main-image">
+                            <img src="~/assets/img/hotel/SHOWCASE_IMAGE/showcase-3.webp" alt="Luxury Hotel" class="img-fluid">
+                        </div>
+                        <div class="floating-card" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="card-content">
+                                <div class="rating">
+                                    @for (int i = 0; i < 5; i++)
+                                    {
+                                        <i class="bi bi-star-fill"></i>
+                                    }
+                                </div>
+                                <h6>Trải nghiệm tuyệt vời</h6>
+                                <p>"Khách sạn tuyệt đẹp! Dịch vụ hoàn hảo và tầm nhìn ngoạn mục."</p>
+                                <div class="guest-info">
+                                    <img src="~/assets/img/person/person-f-3.webp" alt="Guest" class="guest-avatar">
+                                    <span>Sarah Johnson</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-home" class="about-home section light-background">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                    <div class="about-content">
+                        <h2>Chào mừng đến với Grandoria Resort</h2>
+                        <p class="lead">Nơi sự sang trọng hòa quyện cùng sự yên bình của thiên nhiên.</p>
+                        <p>Tọa lạc giữa những ngọn đồi nhấp nhô và cảnh quan sơ khai, Grandoria đã cung cấp dịch vụ hiếu khách đặc biệt trong hơn ba thập kỷ qua. Cam kết của chúng tôi về sự xuất sắc tạo nên một trải nghiệm khó quên.</p>
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="stat-number">185</div>
+                                <div class="stat-label">Phòng hạng sang</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-label">Hài lòng</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">30</div>
+                                <div class="stat-label">Năm kinh nghiệm</div>
+                            </div>
+                        </div>
+                        <div class="about-actions">
+                            <a asp-controller="Home" asp-action="About" class="btn btn-primary px-4 py-2 text-decoration-none text-white" style="background: var(--accent-color); border-radius: 5px;">Câu chuyện của chúng tôi</a>
+                            <a asp-controller="Room" asp-action="Index" class="btn btn-outline-dark ms-2 px-4 py-2">Xem phòng</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="about-images">
+                        <div class="main-image">
+                            <img src="~/assets/img/hotel/SHOWCASE_IMAGE/showcase-8.webp" alt="Resort View" class="img-fluid">
+                        </div>
+                        <div class="secondary-image">
+                            <img src="~/assets/img/hotel/ROOM_IMAGE/room-12.webp" alt="Suite Interior" class="img-fluid">
+                        </div>
+                        <div class="experience-badge">
+                            <div class="badge-content">
+                                <span class="badge-number">30+</span>
+                                <span class="badge-text">Năm<br />Kinh nghiệm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms-showcase" class="rooms-showcase section">
+        <div class="container section-title" data-aos="fade-up">
+            <span class="description-title">Phòng nghỉ</span>
+            <h2>Danh sách phòng nổi bật</h2>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-5">
+                @* --- PHÒNG HERO (PHÒNG ĐẦU TIÊN) --- *@
+                <div class="col-xl-8" data-aos="zoom-in" data-aos-delay="200">
+                    @{
+                        var heroRoom = Model.Rooms.FirstOrDefault();
+                        var heroSrc = heroRoom != null ? Url.Content("~/assets/img/hotel/ROOM_IMAGE/" + (heroRoom.ImageUrl ?? "room-14.webp")) : "";
+                    }
+                    @if (heroRoom != null)
+                    {
+                        <div class="hero-room-showcase">
+                            <div class="showcase-image-container">
+                                <img src="@heroSrc" alt="@heroRoom.RoomType" class="img-fluid" onerror="this.src='/assets/img/hotel/ROOM_IMAGE/room-14.webp'" />
+                                <div class="room-category-badge"><span>Phòng tiêu biểu</span></div>
+                            </div>
+                            <div class="showcase-content">
+                                <div class="room-title-section">
+                                    <h2>@heroRoom.RoomType</h2>
+                                    <div class="room-rating">
+                                        <div class="stars text-warning">
+                                            @for (int i = 0; i < 5; i++)
+                                            {
+                                                <i class="bi bi-star-fill"></i>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="room-description">@heroRoom.Description</p>
+                                <div class="booking-section">
+                                    <div class="price-display">
+                                      
+                                        <span class="amount">@heroRoom.Price?.ToString("N0")</span>
+                                        <span class="period">/ đêm</span>
+                                    </div>
+                                    <a asp-controller="Room" asp-action="Details" asp-route-id="@heroRoom.RoomId" class="btn btn-primary px-4">Chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @* --- DANH SÁCH 3 PHÒNG TIẾP THEO --- *@
+                <div class="col-xl-4">
+                    <div class="room-list-container">
+                        @foreach (var room in Model.Rooms.Skip(1).Take(3))
+                        {
+                            <div class="standard-room-card mb-4" data-aos="slide-left">
+                                <div class="card-image">
+                                    <img src="@(room.ImageUrl ?? "room-6.webp")" alt="@room.RoomType" class="img-fluid" />
+                                </div>
+                                <div class="card-content">
+                                    <h4>@room.RoomType</h4>
+                                    <div class="booking-row">
+                                        <div class="price">@room.Price?.ToString("N0") <small>VNĐ</small></div>
+                                        <a asp-controller="Room" asp-action="Details" asp-route-id="@room.RoomId" class="btn btn-sm btn-outline-primary">Chi tiết</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @* --- MINI ROOMS (CÁC PHÒNG CÒN LẠI) --- *@
+            <div class="row mt-5">
+                @foreach (var room in Model.Rooms.Skip(4).Take(4))
+                {
+                    <div class="col-lg-3 col-sm-6 mb-4" data-aos="fade-up">
+                        <div class="minimal-room-card">
+                            <div class="room-image">
+                                <img src="@(room.ImageUrl ?? "room-1.webp")" alt="@room.RoomType" class="img-fluid" />
+                                <div class="hover-overlay">
+                                    <a asp-controller="Room" asp-action="Details" asp-route-id="@room.RoomId" class="view-room"><i class="bi bi-eye"></i></a>
+                                </div>
+                            </div>
+                            <div class="room-summary">
+                                <h6>@room.RoomType</h6>
+                                <div class="price-tag text-primary fw-bold">@room.Price?.ToString("N0") VNĐ</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-controller="Room" asp-action="Index" class="explore-all-link text-decoration-none">
+                    <span>Khám phá tất cả các phòng</span> <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="amenities-cards" class="amenities-cards section light-background">
+        <div class="container section-title" data-aos="fade-up">
+            <span class="description-title">Dịch vụ</span>
+            <h2>Tiện nghi & Dịch vụ</h2>
+        </div>
+        <div class="container" data-aos="fade-up">
+            <div class="row g-4">
+                @{
+                    string[] icons = { "bi-wifi", "bi-droplet", "bi-car-front", "bi-heart-pulse", "bi-flower1", "bi-cup-hot" };
+                    int iconIdx = 0;
+                }
+                @foreach (var svc in Model.Services.Take(6))
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="facility-card h-100 shadow-sm bg-white p-3">
+                            <div class="facility-image position-relative overflow-hidden">
+                                <img src="@(svc.ImageUrl ?? "amenities-1.webp")" class="img-fluid w-100" style="height:200px; object-fit:cover;">
+                                <div class="facility-overlay"><i class="bi @(iconIdx<icons.Length? icons[iconIdx++] : "bi-check")"></i></div>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="text-primary">@svc.ServiceName</h5>
+                                <p class="small text-muted">@svc.Description</p>
+                                <a asp-controller="Services" asp-action="Details" asp-route-id="@svc.ServiceId" class="btn btn-sm btn-link p-0">Xem thêm</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+   <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section light-background">
+
+        <div class="container section-title" data-aos="fade-up">
+            <span class="description-title">Khách hàng nói gì</span>
+            <h2>Đánh giá từ khách hàng</h2>
+            <p>Những trải nghiệm thực tế và cảm nhận chân thực từ những vị khách đã ghé thăm chúng tôi</p>
+        </div>
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="testimonials-wrapper">
+
+                <div class="row g-4">
+
+                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="testimonial-card">
+                            <div class="quote-mark">
+                                <i class="bi bi-quote"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>Dịch vụ tuyệt vời vượt ngoài mong đợi của tôi. Đội ngũ nhân viên rất chuyên nghiệp và tận tâm. Phòng ốc luôn sạch sẽ và sang trọng. Tôi chắc chắn sẽ quay lại đây trong kỳ nghỉ tới.</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="~/assets/img/person/person-m-5.webp" alt="Khách hàng" class="img-fluid rounded-circle" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Robert Johnson</h4>
+                                    <span>Giám đốc điều hành</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div><div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="testimonial-card">
+                            <div class="quote-mark">
+                                <i class="bi bi-quote"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>Một không gian hoàn hảo để nghỉ dưỡng. Từ kiến trúc đến chất lượng phục vụ đều đạt chuẩn 5 sao. Đặc biệt là bữa sáng rất đa dạng và ngon miệng. Cảm ơn khách sạn đã mang lại kỷ niệm đẹp.</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="~/assets/img/person/person-f-7.webp" alt="Khách hàng" class="img-fluid rounded-circle" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Sarah Williams</h4>
+                                    <span>Giám đốc Marketing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div><div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="testimonial-card">
+                            <div class="quote-mark">
+                                <i class="bi bi-quote"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>Vị trí vô cùng thuận tiện, ngay sát các khu vui chơi giải trí. Tôi đánh giá cao quy trình nhận và trả phòng rất nhanh chóng. Không gian yên tĩnh dù nằm ngay trung tâm thành phố.</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="~/assets/img/person/person-m-9.webp" alt="Khách hàng" class="img-fluid rounded-circle" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Michael Davis</h4>
+                                    <span>Quản lý sản phẩm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div><div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
+                        <div class="testimonial-card">
+                            <div class="quote-mark">
+                                <i class="bi bi-quote"></i>
+                            </div>
+                            <div class="testimonial-content">
+                                <p>Chuyến công tác của tôi trở nên nhẹ nhàng hơn nhờ sự hỗ trợ nhiệt tình từ bộ phận lễ tân. Dịch vụ spa tại đây cũng rất tuyệt vời, giúp tôi thư giãn sau một ngày làm việc căng thẳng.</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <img src="~/assets/img/person/person-f-3.webp" alt="Khách hàng" class="img-fluid rounded-circle" loading="lazy">
+                                <div class="author-info">
+                                    <h4>Emily Thompson</h4>
+                                    <span>Trưởng phòng thiết kế</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Events Cards Section -->
+    @{
+        var events = ViewBag.EventServices as List<Đ.ÁN_QLKS.Models.Service>;
+    }
+
+    <section id="events-cards" class="events-cards section">
+
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+            <span class="description-title">Events</span>
+            <h2>Sự kiện & Hội nghị</h2>
+            <p>Các không gian tổ chức sự kiện chuyên nghiệp tại khách sạn</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row g-4">
+
+                @if (events != null && events.Any())
+                {
+                    foreach (var item in events)
+                    {
+                        var imgPath = item.ImageUrl?.Replace("\\", "/")
+                        ?? "/assets/img/hotel/event-default.webp";
+
+                        <div class="col-lg-4 col-md-6">
+                            <div class="event-item h-100" data-aos="fade-up">
+
+                                <div class="event-header">
+                                    <div class="event-icon">
+                                        <i class="bi bi-calendar-event"></i>
+                                    </div>
+
+                                    <img src="@imgPath"
+                                         alt="@item.ServiceName"
+                                         class="img-fluid">
+                                </div>
+
+                                <div class="event-content">
+                                    <h4>@item.ServiceName</h4>
+                                    <p>@item.Description</p>
+
+                                    <div class="event-features">
+                                        <span class="feature-item">
+                                            <i class="bi bi-check-circle"></i>
+                                            Dịch vụ cao cấp
+                                        </span>
+                                        <span class="feature-item">
+                                            <i class="bi bi-check-circle"></i>
+                                            Không gian sang trọng
+                                        </span>
+                                    </div>
+
+                                    <a asp-controller="Services"
+                                       asp-action="CategoryDetails"
+                                       asp-route-id="@item.ServiceId"
+                                       class="event-link">
+                                        Xem chi tiết <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center">
+                        <p>Hiện chưa có sự kiện nào.</p>
+                    </div>
+                }
+                <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="400">
+                    <a asp-controller="Services"
+                       asp-action="Category"
+                       class="btn btn-primary btn-lg">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Xem tất cả sự kiện
+                    </a>
+                </div>g
+            </div>
+        </div>
+    </section>
+<!-- Location Cards Section -->  
+        <section id="offer-cards" class="offer-cards section">
+
+            <div class="container section-title" data-aos="fade-up">
+                <span class="description-title">Ưu đãi hấp dẫn</span>
+                <h2>Khuyến mãi & Ưu đãi</h2>
+                <p>Đừng bỏ lỡ các gói ưu đãi đặc biệt dành riêng cho kỳ nghỉ của bạn</p>
+            </div><div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="row g-4">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="offer-card" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="offer-badge">
+                                <span class="discount">GIẢM 25%</span>
+                            </div>
+                            <div class="offer-image">
+                                <img src="~/assets/img/hotel/SHOWCASE_IMAGE/showcase-3.webp" alt="Kỳ nghỉ cuối tuần" class="img-fluid">
+                            </div>
+                            <div class="offer-content">
+                                <h3>Kỳ nghỉ cuối tuần</h3>
+                                <p>Thoát khỏi sự xô bồ với gói nghỉ dưỡng cuối tuần độc quyền. Bao gồm ăn sáng miễn phí và trả phòng muộn đến 14h.</p>
+                                <div class="offer-details">
+                                    <div class="price-info">
+                                        <span class="original-price">$299</span>
+                                        <span class="offer-price">$224</span>
+                                        <span class="per-night">/đêm</span>
+                                    </div>
+                                    <div class="validity">
+                                        <i class="bi bi-calendar-check"></i>
+                                        <span>Hạn đến 31/12/2024</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-book">Đặt ngay</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="offer-card featured" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="offer-badge">
+                                <span class="discount">GIÁ TỐT NHẤT</span>
+                            </div>
+                            <div class="offer-image">
+                                <img src="~/assets/img/hotel/SHOWCASE_IMAGE/showcase-7.webp" alt="Ưu đãi lưu trú dài ngày" class="img-fluid">
+                            </div>
+                            <div class="offer-content">
+                                <h3>Lưu trú dài ngày</h3>
+                                <p>Ở từ 5 đêm trở lên để nhận ưu đãi giảm giá sâu. Hoàn hảo cho khách công tác hoặc kỳ nghỉ gia đình dài hạn.</p>
+                                <div class="offer-details">
+                                    <div class="price-info">
+                                        <span class="original-price">$189</span>
+                                        <span class="offer-price">$149</span>
+                                        <span class="per-night">/đêm</span>
+                                    </div>
+                                    <div class="validity">
+                                        <i class="bi bi-calendar-check"></i>
+                                        <span>Đặt trước 15/01/2025</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-book">Giữ chỗ ngay</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="offer-card" data-aos="zoom-in" data-aos-delay="400">
+                            <div class="offer-badge">
+                                <span class="discount">ĐẶT SỚM</span>
+                            </div>
+                            <div class="offer-image">
+                                <img src="~/assets/img/hotel/SHOWCASE_IMAGE/showcase-11.webp" alt="Đặt phòng sớm" class="img-fluid">
+                            </div>
+                            <div class="offer-content">
+                                <h3>Ưu đãi đặt sớm</h3>
+                                <p>Lên kế hoạch trước để tiết kiệm nhiều hơn! Đặt trước 30 ngày để hưởng mức giá ưu đãi và miễn phí hủy phòng.</p>
+                                <div class="offer-details">
+                                    <div class="price-info">
+                                        <span class="original-price">$249</span>
+                                        <span class="offer-price">$199</span>
+                                        <span class="per-night">/đêm</span>
+                                    </div>
+                                    <div class="validity">
+                                        <i class="bi bi-calendar-check"></i>
+                                        <span>Áp dụng quanh năm</span>
+                                    </div>
+                                </div>
+                                <a href="#" class="btn-book">Đặt sớm ngay</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="offer-banner" data-aos="fade-up" data-aos-delay="500">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8">
+                                    <div class="banner-content">
+                                        <h2>Ưu đãi thời gian có hạn</h2>
+                                        <p>Cơ hội duy nhất trong năm để trải nghiệm dịch vụ đẳng cấp với mức giá không tưởng. Hãy nhanh tay đăng ký để nhận mã giảm giá đặc biệt.</p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 text-lg-end">
+                                    <div class="banner-action">
+                                        <div class="countdown" data-count="2025/12/15">
+                                            <div>
+                                                <span class="count-days"></span>
+                                                <label>Ngày</label>
+                                            </div>
+                                            <div>
+                                                <span class="count-hours"></span>
+                                                <label>Giờ</label>
+                                            </div>
+                                            <div>
+                                                <span class="count-minutes"></span>
+                                                <label>Phút</label>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="btn-cta">Nhận ưu đãi</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </section>
+    <section id="call-to-action" class="call-to-action section light-background">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                    <div class="content">
+                        <h2>Experience Luxury Like Never Before</h2>
+                        <p>Immerse yourself in unparalleled comfort and sophistication at our premium hotel. From elegantly appointed rooms to world-class amenities, every detail is crafted to exceed your expectations. Book your extraordinary stay today and create unforgettable memories.</p>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle"></i> Complimentary breakfast and Wi-Fi</li>
+                            <li><i class="bi bi-check-circle"></i> 24/7 concierge and room service</li>
+                            <li><i class="bi bi-check-circle"></i> State-of-the-art spa and fitness center</li>
+                            <li><i class="bi bi-check-circle"></i> Prime location with stunning city views</li>
+                        </ul>
+                        <div class="cta-buttons">
+                            <a href="#" class="btn-primary">Book Your Stay</a>
+                            <a href="#" class="btn-secondary">View Rooms</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="image-wrapper">
+                        <img src="~/assets/img/hotel/SHOWCASE_IMAGE/showcase-9.webp" alt="Luxury Hotel Experience" class="img-fluid">
+                        <div class="overlay-content">
+                            <div class="special-offer">
+                                <span class="label">Special Offer</span>
+                                <span class="discount">Save 30%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section><!-- /Call To Action Section -->
+
+        <section id="location-cards" class="location-cards section">
+
+            <div class="container section-title" data-aos="fade-up">
+                <span class="description-title">Vị trí & Hoạt động</span>
+                <h2>Vị trí & Khám phá</h2>
+                <p>Khám phá những điểm đến hấp dẫn và tiện ích xung quanh khách sạn</p>
+            </div>
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="row gy-5 align-items-center">
+                    <div class="col-lg-8">
+                        <div class="row gy-4">
+        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="area-highlight">
+                                <div class="area-image-wrapper">
+                                    <img src="~/assets/img/hotel/LOCATION_IMAGE/location-3.webp" alt="Khu phố Giải trí" class="img-fluid">
+                                    <div class="area-badge">
+                                        <i class="bi bi-music-note-beamed"></i>
+                                        <span>2 phút đi bộ</span>
+                                    </div>
+                                </div>
+                                <div class="area-info">
+                                    <h5>Khu phố Giải trí</h5>
+                                    <p>Nơi tập trung các câu lạc bộ, nhà hát và các hoạt động nghệ thuật sôi động về đêm.</p>
+                                    <div class="quick-stats mb-3">
+                                        <span><i class="bi bi-clock"></i> Mở cửa 24/7</span>
+                                    </div>
+                                    <a asp-action="Details"
+                                       asp-controller="HotelBranches"
+                                       asp-route-id="3"
+                                       class="btn-learn-more">
+                                        Xem thêm <i class="bi bi-arrow-right-short"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="area-highlight">
+                                <div class="area-image-wrapper">
+                                    <img src="~/assets/img/hotel/LOCATION_IMAGE/location-6.webp" alt="Bến cảng" class="img-fluid">
+                                    <div class="area-badge">
+                                        <i class="bi bi-water"></i>
+                                        <span>5 phút lái xe</span>
+                                    </div>
+                                </div>
+                                <div class="area-info">
+                                    <h5>Bến cảng Marina</h5>
+                                    <p>Tận hưởng không khí trong lành và tham gia các chuyến du ngoạn trên biển.</p>
+                                    <div class="quick-stats mb-3">
+                                        <span><i class="bi bi-camera"></i> Điểm check-in</span>
+                                    </div>
+                                    <a asp-action="Details"
+                                       asp-controller="HotelBranches"
+                                       asp-route-id="3"
+                                       class="btn-learn-more">
+                                        Xem thêm <i class="bi bi-arrow-right-short"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                           </div>
+                    <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="area-highlight">
+                            <div class="area-image-wrapper">
+                                <img src="~/assets/img/hotel/LOCATION_IMAGE/location-5.webp" alt="Bến cảng" class="img-fluid">
+                                <div class="area-badge">
+                                    <i class="bi bi-water"></i>
+                                    <span>5 phút lái xe</span>
+                                </div>
+                            </div>
+                            <div class="area-info">
+                                <h5>Trung tâm Mua sắm Cao cấp</h5>
+                                <p>uy tụ những thương hiệu thời trang hàng đầu thế giới và chuỗi nhà hàng ẩm thực đa dạng.</p>
+                                <div class="quick-stats mb-3">
+                                    <div class="quick-stats">
+                                        <span><i class="bi bi-credit-card"></i> Miễn thuế</span>
+                                        <span><i class="bi bi-cup-hot"></i> Nhiều quán Cafe</span>
+                                    </div>
+                                </div>
+                                <a asp-action="Details"
+                                   asp-controller="HotelBranches"
+                                   asp-route-id="3"
+                                   class="btn-learn-more">
+                                    Xem thêm <i class="bi bi-arrow-right-short"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
+                        <div class="location-overview">
+                            <div class="overview-header">
+                                <div class="location-marker">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <h3>Lợi ích từ vị trí đắc địa</h3>
+                                <p class="overview-subtitle">Chúng tôi nằm tại trái tim của thành phố, giúp việc di chuyển của bạn thuận tiện hơn bao giờ hết.</p>
+                            </div>
+
+                            <div class="benefits-list">
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="bi bi-train-front"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h6>Giao thông công cộng</h6>
+                                        <span>Ga tàu điện chỉ cách 200m</span>
+                                    </div>
+                                </div>
+
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="bi bi-airplane"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h6>Kết nối sân bay</h6>
+                                        <span>Xe đưa đón mỗi 30 phút</span>
+                                    </div>
+                                </div>
+
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="bi bi-car-front"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h6>Dịch vụ đỗ xe</h6>
+                                        <span>Miễn phí cho khách lưu trú</span>
+                                    </div>
+                                </div>
+
+                                <div class="benefit-item">
+                                    <div class="benefit-icon">
+                                        <i class="bi bi-compass"></i>
+                                    </div>
+                                    <div class="benefit-content">
+                                        <h6>Trung tâm thành phố</h6>
+                                        <span>Đi bộ đến các điểm tham quan chính</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <a asp-controller="HotelBranches"
+                           asp-action="Index"
+                           class="location-guide-btn">
+                            <span>Xem hướng dẫn vị trí chi tiết</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+        
+    <!-- Gallery Showcase Section -->
+
+    <section id="gallery-showcase" class="gallery-showcase section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="container section-title" data-aos="fade-up">
+                <h2>Thư viện hình ảnh</h2>
+                <p>Khám phá không gian sang trọng và tiện nghi qua từng góc nhìn</p>
+            </div>
+
+            <div class="gallery-carousel swiper init-swiper" data-aos="fade-up" data-aos-delay="200">
+                <script type="application/json" class="swiper-config">
+                    {
+                      "loop": true,
+                      "speed": 600,
+                      "autoplay": {
+                        "delay": 3000
+                      },
+                      "slidesPerView": 1,
+                      "spaceBetween": 20,
+                      "centeredSlides": true,
+                      "breakpoints": {
+                        "576": { "slidesPerView": 2, "centeredSlides": false },
+                        "768": { "slidesPerView": 3, "centeredSlides": false },
+                        "992": { "slidesPerView": 4, "centeredSlides": false },
+                        "1200": { "slidesPerView": 5, "centeredSlides": false }
+                      }
+                    }
+                </script>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/assets/img/hotel/GALLERY_IMAGE/gallery-8.webp" alt="Phòng Suite sang trọng" class="img-fluid" loading="lazy">
+                            <a href="~/assets/img/hotel/GALLERY_IMAGE/gallery-8.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/assets/img/hotel/GALLERY_IMAGE/gallery-7.webp" alt="Phòng Suite sang trọng" class="img-fluid" loading="lazy">
+                            <a href="~/assets/img/hotel/GALLERY_IMAGE/gallery-7.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+               
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/assets/img/hotel/GALLERY_IMAGE/gallery-5.webp" alt="Sảnh chờ hiện đại" class="img-fluid" loading="lazy">
+                            <a href="~/assets/img/hotel/GALLERY_IMAGE/gallery-5.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gallery-item">
+                            <img src="~/assets/img/hotel/GALLERY_IMAGE/gallery-12.webp" alt="Khu vực nhà hàng sang trọng" class="img-fluid" loading="lazy">
+                            <a href="~/assets/img/hotel/GALLERY_IMAGE/gallery-12.webp" class="gallery-overlay glightbox">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="300">
+                <a asp-controller="Gallery" asp-action="Index" class="btn btn-gallery">
+                    <i class="bi bi-collection me-2"></i>Khám phá toàn bộ thư viện
+                </a>
+            </div>
+
+        
+
+    </section>
+</main>

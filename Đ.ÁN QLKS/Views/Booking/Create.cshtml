@@ -1,0 +1,115 @@
+﻿@model Đ.ÁN_QLKS.Models.Booking
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Sử dụng layout chung của bạn
+}
+
+<main class="main">
+    <div class="page-title light-background">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0">Đặt phòng</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="/">Trang chủ</a></li>
+                    <li class="current">Booking</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="booking" class="booking section">
+        <div class="container" data-aos="fade-up">
+            <div class="reservation-wrapper">
+                
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show text-center mb-4" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <strong>@TempData["Success"]</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <div class="booking-grid">
+                    <div class="booking-form-section">
+                        <div class="form-container">
+                            <form asp-controller="Booking" asp-action="Create" method="post">
+                                @Html.AntiForgeryToken() <input type="hidden" asp-for="RoomId" />
+                               
+                                <div class="form-section">
+                                    <h4>Chi tiết thời gian</h4>
+                                    <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                        <div class="form-group">
+                                            <label class="form-label">Ngày đến</label>
+                                            <input asp-for="ArrivalDate" type="date" class="form-control" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Ngày đi</label>
+                                            <input asp-for="DepartureDate" type="date" class="form-control" required />
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="form-grid mt-3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                    <div class="form-group">
+                                        <label class="form-label">Số lượng phòng</label>
+                                        <input asp-for="RoomCount" type="number" class="form-control" value="1" min="1" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Số lượng khách</label>
+                                        <input asp-for="GuestCount" type="number" class="form-control" value="1" min="1" required />
+                                    </div>
+                                </div>
+                                <div class="form-section mt-4">
+                                    <h4>Thông tin khách hàng</h4>
+                                    <div class="form-group mb-3">
+                                        <label class="form-label">Họ và tên</label>
+                                        <input asp-for="PrimaryGuestName" class="form-control" placeholder="Nguyễn Văn A" required />
+                                    </div>
+                                    <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                        <div class="form-group">
+                                            <label class="form-label">Email</label>
+                                            <input asp-for="ContactEmail" type="email" class="form-control" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Số điện thoại</label>
+                                            <input asp-for="ContactPhone" type="tel" class="form-control" required />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions mt-4">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-calendar-check me-2"></i> XÁC NHẬN ĐẶT PHÒNG
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="hotel-showcase">
+                        @if (ViewBag.Room != null)
+                        {
+                            <div class="showcase-image mb-3">
+                                <img src="@ViewBag.Room.ImageUrl" alt="Room Image" class="img-fluid rounded shadow-sm">
+                            </div>
+                            <div class="p-3 bg-light rounded">
+                                <h3>Phòng: @ViewBag.Room.RoomNumber</h3> <div class="form-group">
+                                    <label>Mã số phòng đặt:</label>
+                                    <input type="text" class="form-control" value="@ViewBag.Room.RoomNumber" readonly />
+                                </div>
+                                <p class="text-danger fw-bold fs-4">@ViewBag.Room.Price?.ToString("N0") VNĐ / Đêm</p>
+                                <hr>
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check2 text-success me-2"></i> Wifi miễn phí</li>
+                                    <li><i class="bi bi-check2 text-success me-2"></i> Dọn phòng hàng ngày</li>
+                                    <li><i class="bi bi-check2 text-success me-2"></i> Bao gồm bữa sáng</li>
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

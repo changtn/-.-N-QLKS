@@ -1,0 +1,128 @@
+﻿@model Đ.ÁN_QLKS.Models.HotelBranch
+
+@{
+    ViewData["Title"] = "Chi tiết vị trí";
+}
+
+<section class="section">
+    <div class="container">
+
+        <!-- THÔNG TIN CHI NHÁNH -->
+        <h1 class="mb-2">@Model.BranchName</h1>
+        <p class="text-muted">@Model.Address, @Model.City</p>
+
+        <img src="@Model.ImageUrl"
+             class="img-fluid rounded mb-4"
+             alt="@Model.BranchName" />
+
+        <!-- GIỚI THIỆU -->
+        <h4>Giới thiệu</h4>
+        <p>
+            Chi nhánh Grandoria tọa lạc tại vị trí đắc địa,
+            thuận tiện cho việc di chuyển và khám phá các điểm nổi bật xung quanh.
+        </p>
+
+        <!-- TIỆN ÍCH -->
+        <h4>Tiện ích xung quanh</h4>
+        <ul>
+            <li>Khu vui chơi giải trí</li>
+            <li>Trung tâm mua sắm</li>
+            <li>Bến cảng – du thuyền</li>
+        </ul>
+
+    </div>
+</section>
+
+<hr class="my-5" />
+
+<!-- ================= VỊ TRÍ & KHÁM PHÁ (TẠO MỚI) ================= -->
+<section class="location-explore section">
+    <div class="container section-title" data-aos="fade-up">
+        <span class="description-title">Vị trí & Hoạt động</span>
+        <h2>Vị trí & Khám phá</h2>
+        <p>Khám phá những điểm đến hấp dẫn và tiện ích xung quanh khách sạn</p>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-5 align-items-center">
+
+            <!-- LEFT -->
+            <div class="col-lg-8">
+                <div class="row gy-4">
+
+                    <!-- Entertainment -->
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="area-highlight">
+                            <div class="area-image-wrapper">
+                                <img src="~/assets/img/hotel/LOCATION_IMAGE/location-3.webp" class="img-fluid">
+                                <div class="area-badge">
+                                    <i class="bi bi-music-note-beamed"></i>
+                                    <span>2 phút đi bộ</span>
+                                </div>
+                            </div>
+                            <div class="area-info">
+                                <h5>Khu phố Giải trí</h5>
+                                <p>Nơi tập trung các câu lạc bộ và hoạt động nghệ thuật sôi động.</p>
+                                <a asp-action="Details"
+                                   asp-controller="HotelBranches"
+                                   asp-route-id="3"
+                                   class="btn-learn-more">
+                                    Xem thêm <i class="bi bi-arrow-right-short"></i>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marina -->
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="area-highlight">
+                            <div class="area-image-wrapper">
+                                <img src="~/assets/img/hotel/LOCATION_IMAGE/location-6.webp" class="img-fluid">
+                                <div class="area-badge">
+                                    <i class="bi bi-water"></i>
+                                    <span>5 phút lái xe</span>
+                                </div>
+                            </div>
+                            <div class="area-info">
+                                <h5>Bến cảng Marina</h5>
+                                <p>Du ngoạn biển và tận hưởng không khí trong lành.</p>
+                                <a asp-action="Details"
+                                   asp-controller="HotelBranches"
+                                   asp-route-id="1"
+                                   class="btn-learn-more">
+                                    Xem thêm <i class="bi bi-arrow-right-short"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shopping -->
+                    <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="area-highlight">
+                            <div class="area-image-wrapper">
+                                <img src="~/assets/img/hotel/LOCATION_IMAGE/location-5.webp" class="img-fluid">
+                                <div class="area-badge">
+                                    <i class="bi bi-shop"></i>
+                                    <span>3 phút đi bộ</span>
+                                </div>
+                            </div>
+                            <div class="area-info">
+                                <h5>Trung tâm mua sắm</h5>
+                                <p>Thương hiệu cao cấp và ẩm thực đa dạng.</p>
+                                <a asp-action="Details"
+                                   asp-controller="HotelBranches"
+                                   asp-route-id="2"
+                                   class="btn-learn-more">
+                                    Xem thêm <i class="bi bi-arrow-right-short"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

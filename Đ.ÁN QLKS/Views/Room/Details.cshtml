@@ -1,0 +1,213 @@
+﻿@model Room
+
+@{ ViewData["Title"] = $"{Model.RoomType} - Chi tiết phòng";
+    decimal basePrice = Model.Price ?? 0;
+    decimal priceWithTax = basePrice * 1.1m;
+}
+
+
+<div class="page-title light-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Chi Tiết Phòng</h1>
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="current">@Model.RoomType</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section id="room-details" class="room-details section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-7" data-aos="fade-right" data-aos-delay="200">
+                <div class="room-header-image position-relative">
+                    <img src="@Model.ImageUrl" alt="@Model.RoomType" class="img-fluid">
+                    <div class="room-badge">
+                        <span class="text-white">@(Model.Status == "Available" ? "Phòng Trống" : "Đã Đặt")</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5" data-aos="fade-left" data-aos-delay="300">
+                <div class="room-header-content">
+                    <div class="room-rating mb-3">
+                        <span class="rating-score">4.8</span>
+                        <div class="stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <span class="reviews-count">(127 đánh giá)</span>
+                    </div>
+                    <h1 class="room-title">@Model.RoomType</h1>
+                    <p class="room-tagline">Số phòng: @Model.RoomNumber - Trải nghiệm không gian nghỉ dưỡng đẳng cấp và tiện nghi bậc nhất.</p>
+
+                    <div class="room-capacity mb-4">
+                        <div class="capacity-item">
+                            <i class="bi bi-people"></i>
+                            <span>Tối đa @Model.Capacity khách</span>
+                        </div>
+                        <div class="capacity-item">
+                            <i class="bi bi-grid"></i>
+                            <span>Diện tích: 45 m²</span>
+                        </div>
+                        <div class="capacity-item">
+                            <i class="bi bi-wifi"></i>
+                            <span>WiFi Miễn Phí</span>
+                        </div>
+                    </div>
+
+                    <div class="room-price">
+                        <span class="price-amount">@(basePrice.ToString("N0")) VNĐ</span>
+                        <span class="price-period">/ đêm</span>
+                    </div>
+
+                    @if (Model.Status == "Available")
+                    {
+                        <a asp-controller="Booking" asp-action="Create" asp-route-roomId="@Model.RoomId" class="btn btn-book-now">Đặt Ngay</a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100 py-3" disabled>Hiện tại phòng đã được đặt</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
+                <div class="room-description">
+                    <h3 class="section-subtitle">Tổng quan phòng</h3>
+                    <p>@Model.Description</p>
+                    <p>Tất cả các phòng của Grandoria được thiết kế tinh tế, kết hợp giữa nét hiện đại và sự ấm cúng. Chúng tôi cam kết mang lại giấc ngủ ngon nhất cho bạn với bộ chăn ga cao cấp và không gian yên tĩnh tuyệt đối.</p>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="highlight-box">
+                    <div class="highlight-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Đảm bảo giá tốt nhất</h4>
+                    <p>"Chúng tôi cam kết mang lại trải nghiệm tuyệt vời nhất với mức giá cạnh tranh nhất trong khu vực."</p>
+                    <div class="quote-author">
+                        <span>- Quản lý khách sạn</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-tabs mb-5" data-aos="fade-up" data-aos-delay="200">
+            <ul class="nav nav-tabs" id="roomTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="policy-tab" data-bs-toggle="tab" data-bs-target="#policy" type="button" role="tab">Chính sách</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="amenities-tab" data-bs-toggle="tab" data-bs-target="#amenities" type="button" role="tab">Tiện nghi phòng</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="roomTabsContent">
+                <div class="tab-pane fade show active" id="policy" role="tabpanel">
+                    <div class="tab-content-wrapper p-4 bg-white border border-top-0">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>Nhận/Trả phòng</h6>
+                                <p>Check-in: 14:00<br>Check-out: 12:00</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Hủy phòng</h6>
+                                <p>Hủy miễn phí trước 24 giờ kể từ ngày nhận phòng.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Chi tiết giá</h6>
+                                <p>
+                                    Thuế & phí (10%): <strong>@((basePrice * 0.1m).ToString("N0")) VNĐ</strong><br>
+                                    Tổng thanh toán: <strong class="text-primary">@(priceWithTax.ToString("N0")) VNĐ</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="amenities" role="tabpanel">
+                    <div class="tab-content-wrapper p-4 bg-white border border-top-0">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <h6 class="fw-bold">Công nghệ</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check2 text-success"></i> Smart TV 55 inch</li>
+                                    <li><i class="bi bi-check2 text-success"></i> WiFi tốc độ cao</li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <h6 class="fw-bold">Tiện ích</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check2 text-success"></i> Máy pha cà phê</li>
+                                    <li><i class="bi bi-check2 text-success"></i> Mini Bar</li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <h6 class="fw-bold">Phòng tắm</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="bi bi-check2 text-success"></i> Máy sấy tóc</li>
+                                    <li><i class="bi bi-check2 text-success"></i> Đồ vệ sinh cá nhân</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr class="my-5">
+
+        <div class="related-rooms" data-aos="fade-up">
+            <h3 class="section-subtitle mb-4">Các phòng tương tự</h3>
+
+            @if (ViewBag.RelatedRooms != null && ((IEnumerable<Room>)ViewBag.RelatedRooms).Any())
+            {
+                <div class="row">
+                    @foreach (var related in (IEnumerable<Room>)ViewBag.RelatedRooms)
+                    {
+                        <div class="col-lg-4 col-md-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm overflow-hidden room-card">
+                                <div class="position-relative">
+                                    <img src="@related.ImageUrl"
+                                         alt="@related.RoomType"
+                                         class="card-img-top img-fluid object-fit-cover"
+                                         style="height: 220px;">
+                                    <span class="position-absolute top-0 end-0 m-3 badge rounded-pill
+                                          @(related.Status == "Available" ? "bg-success" : "bg-danger")">
+                                        @(related.Status == "Available" ? "Trống" : "Đã đặt")
+                                    </span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold mb-2">@related.RoomType</h5>
+                                    <div class="text-muted small mb-3">
+                                        <i class="bi bi-people me-1"></i> Tối đa @related.Capacity người
+                                    </div>
+                                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="h5 text-primary fw-bold me-1">
+                                                @related.Price?.ToString("N0")
+                                            </span>
+                                            <small class="text-muted">VNĐ/đêm</small>
+                                        </div>
+                                        <a asp-action="Details"
+                                           asp-route-id="@related.RoomId"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    Hiện chưa có phòng tương tự nào.
+                </div>
+            }
+        </div>
+    </div>
+</section>

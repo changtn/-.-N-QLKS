@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Đ.ÁN_QLKS.Models.Menu>
+
+<nav id="navmenu" class="navmenu">
+    <ul>
+        @foreach (var item in Model)
+        {
+            // Kiểm tra tên Menu để gán link chính xác nếu database chưa chuẩn
+            string controller = "Home";
+            string action = "Index";
+
+            if (item.MenuName.Contains("Phòng")) { controller = "Room"; action = "Index"; }
+            else if (item.MenuName.Contains("Đặt phòng")) { controller = "Booking"; action = "Create"; }
+            else if (item.MenuName.Contains("Bài viết")) { controller = "Post"; action = "Index"; }
+            else if (item.MenuName.Contains("Trang chủ")) { controller = "Home"; action = "Index"; }
+
+            <li>
+                <a asp-controller="@controller" asp-action="@action">
+                    @item.MenuName
+                </a>
+            </li>
+        }
+    </ul>
+    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+</nav>
